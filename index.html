@@ -6,45 +6,45 @@
   <title>診断結果</title>
   <style>
     body {
-      margin: 0;
-      padding: 16px;
-      background: #f6f7f9;
       font-family: system-ui, sans-serif;
-    }
-    h1 {
+      background: #f6f7f9;
+      margin: 0;
+      padding: 24px;
       text-align: center;
-      margin-bottom: 16px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
     }
     img {
       width: 100%;
-      border-radius: 12px;
-      cursor: pointer;
+      max-width: 400px;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+    p {
+      color: #555;
+      margin-top: 16px;
     }
   </style>
 </head>
 <body>
 
 <h1>診断結果</h1>
-<div class="grid" id="gallery"></div>
+
+<p id="msg">画像を読み込み中です…</p>
+<img id="photo" style="display:none;">
 
 <script>
-const CLOUD_NAME = "s1iuijuf";
+const params = new URLSearchParams(location.search);
+const img = params.get("img");
 
-fetch(`https://res.cloudinary.com/${CLOUD_NAME}/image/list/default.json`)
-  .then(res => res.json())
-  .then(data => {
-    const gallery = document.getElementById("gallery");
-    data.resources.reverse().forEach(img => {
-      const el = document.createElement("img");
-      el.src = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/${img.public_id}.jpg`;
-      gallery.appendChild(el);
-    });
-  });
+if (img) {
+  const photo = document.getElementById("photo");
+  photo.src = img;
+  photo.style.display = "block";
+  document.getElementById("msg").innerText =
+    "画像を長押し・右クリックで保存できます";
+} else {
+  document.getElementById("msg").innerText =
+    "画像がありません";
+}
 </script>
 
 </body>
